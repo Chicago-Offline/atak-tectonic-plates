@@ -16,6 +16,33 @@ Geosystems 4(3), 2003) via the GeoJSON conversion at
 | Placemarks | 312 — 14 `<Polygon>` (orogens only) + 300 `<LineString>`, 2 wrapped in `<MultiGeometry>` |
 | Verified | ATAK-CIV 5.8.0.10 (Galaxy Tab Active3 + emulator), clean at globe zoom |
 
+## Also available as an ATAK plugin layer
+
+This dataset is no longer only a KMZ. The same PB2002 model now ships **inside the
+[Atmosphere](https://github.com/takwerx/atmosphere) ATAK plugin** as an optional
+off-by-default **Plate boundaries** context layer under Earthquakes — contributed from
+this repo's work.
+
+| | |
+|---|---|
+| Upstream issue | [takwerx/atmosphere#12](https://github.com/takwerx/atmosphere/issues/12) (approved, closed) |
+| Contribution | [PR #13](https://github.com/takwerx/atmosphere/pull/13) — closed; the maintainer landed the commit directly on `main` as `6c2ccbd` (2026-11-26) |
+| Built on since | `8654b26` plate names drawn inside each plate · `087f899` collision zones named |
+| Shipped in | **[Atmosphere v0.27](https://github.com/takwerx/atmosphere/releases/tag/v0.27)** (2026-11-29) |
+| In-plugin asset | `app/src/main/assets/plate_boundaries.json` (359,087 B) — bundled, so it draws with **no network** |
+| Docs | Atmosphere `docs/USER_GUIDE.md` → *Context → Plate boundaries* |
+
+**Which should you use?**
+
+- **Atmosphere plugin** — if you already run Atmosphere and want plate boundaries
+  *next to live earthquakes*, with per-plate labels, a colour key and tap-for-plate-pair.
+  Requires the plugin and a matching ATAK version.
+- **This KMZ** — if you want the boundaries standalone with no plugin, finer folder
+  control in Overlay Manager (nine separately toggleable boundary classes), or you need
+  the overlay on an ATAK build Atmosphere does not support.
+
+The two are independent: the plugin reads its own bundled JSON asset, not this KMZ.
+
 ## Install
 
 Push to the device and import:
